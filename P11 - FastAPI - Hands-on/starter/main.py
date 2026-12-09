@@ -25,10 +25,12 @@ class MatkulIn(BaseModel):
     nama: str = Field(..., min_length=1)
     sks: int = Field(..., ge=1, le=10)
 
+
 class MatkulOut(BaseModel):
     kode: str
     nama: str
     sks: int
+
 
 @app.get("/")
 def beranda():
@@ -46,7 +48,7 @@ def get_matkul(sks: int | None = None):
 
 
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
-@app.get("/matkul/{kode}")
+@app.get("/matkul/{kode}", response_model=MatkulOut)
 def get_matkul_by_kode(kode: str):
     for m in DATA:
         if m["kode"].lower() == kode.lower():
@@ -63,7 +65,7 @@ def halo_nama(nama: str):
 
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
-@app.post("/matkul", status_code=status.HTTP_201_CREATED)
+@app.post("/matkul", response_model=MatkulOut, status_code=status.HTTP_201_CREATED)
 def tambah_matkul(item: MatkulIn):
     for m in DATA:
         if m["kode"].lower() == item.kode.lower():
@@ -77,7 +79,7 @@ def tambah_matkul(item: MatkulIn):
 
 
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
-@app.put("/matkul/{kode}")
+@app.put("/matkul/{kode}", response_model=MatkulOut)
 def ubah_matkul(kode: str, item: MatkulIn):
     for idx, m in enumerate(DATA):
         if m["kode"].lower() == kode.lower():
