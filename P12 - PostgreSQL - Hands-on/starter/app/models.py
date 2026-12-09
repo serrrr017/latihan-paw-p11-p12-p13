@@ -12,3 +12,4 @@ class Matkul(Base):
     kode = Column(String(12), unique=True, nullable=False, index=True)
     nama = Column(Text, nullable=False)
     sks = Column(Integer, nullable=False)
+    deskripsi = Column(Text, nullable=True)
